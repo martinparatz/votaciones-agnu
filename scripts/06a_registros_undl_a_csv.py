@@ -2,7 +2,7 @@
 
 Sirve para sumar votaciones posteriores a la última versión del dataset oficial (record 4060887) mientras la
 Biblioteca Dag Hammarskjöld no publique una nueva.  No descarga nada: los MARCXML se exportan a mano desde la
-Biblioteca Digital (búsqueda `989__a:"Voting Data" 791__a:A/RES/81*`, Exportar > MARCXML) y se guardan en
+Biblioteca Digital (búsqueda `989__a:"Voting Data" 791__a:A/RES/81/*`, Exportar > MARCXML, o `of=xm&rg=100&jrec=1, 101...` en la URL; la búsqueda trae hasta 100 registros por página) y se guardan en
 data/raw/undl_registros/*.xml (no versionado).
 
 Salida: data/undl_registros/votes_ga_registros.csv (versionado; mismas columnas que 2026_10_15_votes_ga.csv),
