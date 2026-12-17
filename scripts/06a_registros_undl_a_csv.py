@@ -11,6 +11,13 @@ Solo se conservan los registros con voto por país (campo 967).  Correspondencia
 001 id, 992 fecha, 791 símbolo y sesión, 993 proyecto, 952 acta, 245 título, 991 tema de agenda y materia,
 996 totales (b sí, c no, d abstenciones, e no votantes, f miembros), 967 voto por país (c ISO, e nombre, d voto;
 sin d = no votó = X).
+
+Registros provisionales: la Biblioteca Digital carga a veces el voto por país antes de que la resolución tenga número
+(símbolo `A/RES/81/xxx`, título con el prefijo "Item 70 (b) - A/81/502 DR 26", acta `A/xx/PV`, título en español "x").
+Esas votaciones se identifican por fecha y registro: el símbolo pasa a `A/RES/81/s.n. (A/81/502 DR 26)` (informe y
+número de proyecto de la comisión) o `A/RES/81/s.n. (registro 4136231)` si el título no los trae, y se quita el prefijo
+del título.  Al volver a exportar los MARCXML cuando la ONU asigne los números, este script toma el símbolo definitivo
+sin tocar nada más (el undl_id es el mismo).
 """
 import csv, json, re, sys
 import xml.etree.ElementTree as ET
@@ -40,6 +47,7 @@ def first(rec, tag, code, default=""):
     return default
 
 
+PREFIX = re.compile(r"^Item\s+[\w ()]+?-\s*(A/[\d/.A-Z]+)\s+DR\s+(\d+)(?:\s+as a whole)?\s*", re.I)
 rows, titles_es, seen = [], {}, set()
 for f in sorted(SRC.glob("*.xml")):
     for rec in ET.parse(f).getroot().findall("m:record", NS):
@@ -49,6 +57,8 @@ for f in sorted(SRC.glob("*.xml")):
         seen.add(rid)
         t = fields(rec, "245")[0]
         title = " ".join(x.strip() for c in "abc" for x in sub(t, c)).strip()
+        m = PREFIX.match(title)
+        if m: title = title[m.end():]
         agenda = fields(rec, "991")
         tot = fields(rec, "996")[0]
         drafts = [sub(df, "a")[0] for df in fields(rec, "993") if df.get("ind1") == "2" and sub(df, "a")]
@@ -61,11 +71,13 @@ for f in sorted(SRC.glob("*.xml")):
                 "total_yes": first(rec, "996", "b"), "total_no": first(rec, "996", "c"),
                 "total_abstentions": first(rec, "996", "d"), "total_non_voting": first(rec, "996", "e"),
                 "total_ms": first(rec, "996", "f"), "undl_link": f"https://digitallibrary.un.org/record/{rid}"}
+        if not re.fullmatch(r"A/RES/\d+/\d+.*", base["resolution"]):   # resolución aún sin número
+            base["resolution"] = f"A/RES/{base['session']}/s.n. " + (f"({m.group(1)} DR {m.group(2)})" if m else f"(registro {rid})")
         for df in votes:
             rows.append({**base, "ms_code": (sub(df, "c") or [""])[0],
                          "ms_name": (sub(df, "e") or [""])[0], "ms_vote": (sub(df, "d") or ["X"])[0] or "X"})
         for df in fields(rec, "767"):
-            if sub(df, "9") == ["spa"] and sub(df, "t"):
+            if sub(df, "9") == ["spa"] and sub(df, "t") and sub(df, "t")[0].strip().lower() != "x":
                 titles_es[base["resolution"]] = sub(df, "t")[0].strip()
 
 if not rows:
