@@ -59,126 +59,66 @@ epoch,topic,reference,pct_agreement,n_common_votes
 1946-1972,Desarrollo económico,México,71.3,94
 1946-1972,Desarrollo económico,Cuba,54.8,93
 1946-1972,Desarrollo económico,Uruguay,80.5,87
-1973-1981,Medio Oriente,EE. UU.,22.4,143
-1973-1981,Medio Oriente,URSS/Rusia,78.5,144
-1973-1981,Medio Oriente,China,84.8,125
-1973-1981,Medio Oriente,Reino Unido,41.0,144
-1973-1981,Medio Oriente,Francia,48.6,144
-1973-1981,Medio Oriente,Brasil,85.7,140
-1973-1981,Medio Oriente,Chile,82.4,119
-1973-1981,Medio Oriente,México,88.7,141
-1973-1981,Medio Oriente,Cuba,80.1,136
-1973-1981,Medio Oriente,Uruguay,67.7,133
-1973-1981,Armas nucleares,EE. UU.,24.5,110
-1973-1981,Armas nucleares,URSS/Rusia,59.5,111
-1973-1981,Armas nucleares,China,52.8,72
-1973-1981,Armas nucleares,Reino Unido,30.6,111
-1973-1981,Armas nucleares,Francia,43.2,111
-1973-1981,Armas nucleares,Brasil,78.9,109
-1973-1981,Armas nucleares,Chile,71.2,104
-1973-1981,Armas nucleares,México,71.2,111
-1973-1981,Armas nucleares,Cuba,70.1,107
-1973-1981,Armas nucleares,Uruguay,71.4,105
-1973-1981,Desarme,EE. UU.,30.5,131
-1973-1981,Desarme,URSS/Rusia,48.9,131
-1973-1981,Desarme,China,56.6,76
-1973-1981,Desarme,Reino Unido,35.9,131
-1973-1981,Desarme,Francia,49.2,130
-1973-1981,Desarme,Brasil,85.2,128
-1973-1981,Desarme,Chile,73.0,126
-1973-1981,Desarme,México,70.2,131
-1973-1981,Desarme,Cuba,67.2,128
-1973-1981,Desarme,Uruguay,70.6,126
-1973-1981,Derechos humanos,EE. UU.,17.8,146
-1973-1981,Derechos humanos,URSS/Rusia,76.2,151
-1973-1981,Derechos humanos,China,90.2,122
-1973-1981,Derechos humanos,Reino Unido,23.2,151
-1973-1981,Derechos humanos,Francia,29.1,151
-1973-1981,Derechos humanos,Brasil,89.8,147
-1973-1981,Derechos humanos,Chile,85.7,133
-1973-1981,Derechos humanos,México,80.5,149
-1973-1981,Derechos humanos,Cuba,78.7,150
-1973-1981,Derechos humanos,Uruguay,74.4,133
-1973-1981,Colonialismo,EE. UU.,16.9,172
-1973-1981,Colonialismo,URSS/Rusia,86.6,172
-1973-1981,Colonialismo,China,91.9,161
-1973-1981,Colonialismo,Reino Unido,24.6,167
-1973-1981,Colonialismo,Francia,25.6,168
-1973-1981,Colonialismo,Brasil,83.5,170
-1973-1981,Colonialismo,Chile,82.1,156
-1973-1981,Colonialismo,México,91.7,169
-1973-1981,Colonialismo,Cuba,87.1,171
-1973-1981,Colonialismo,Uruguay,67.5,160
-1973-1981,Desarrollo económico,EE. UU.,16.9,71
-1973-1981,Desarrollo económico,URSS/Rusia,80.8,73
-1973-1981,Desarrollo económico,China,94.1,68
-1973-1981,Desarrollo económico,Reino Unido,13.7,73
-1973-1981,Desarrollo económico,Francia,13.7,73
-1973-1981,Desarrollo económico,Brasil,97.2,72
-1973-1981,Desarrollo económico,Chile,84.3,70
-1973-1981,Desarrollo económico,México,97.3,73
-1973-1981,Desarrollo económico,Cuba,97.1,70
-1973-1981,Desarrollo económico,Uruguay,79.4,68
-1982-1990,Medio Oriente,EE. UU.,10.0,280
-1982-1990,Medio Oriente,URSS/Rusia,93.5,278
-1982-1990,Medio Oriente,China,95.7,281
-1982-1990,Medio Oriente,Reino Unido,51.1,280
-1982-1990,Medio Oriente,Francia,53.9,280
-1982-1990,Medio Oriente,Brasil,98.2,280
-1982-1990,Medio Oriente,Chile,85.2,250
-1982-1990,Medio Oriente,México,96.8,280
-1982-1990,Medio Oriente,Cuba,92.2,281
-1982-1990,Medio Oriente,Uruguay,85.5,275
-1982-1990,Armas nucleares,EE. UU.,9.3,216
-1982-1990,Armas nucleares,URSS/Rusia,76.0,217
-1982-1990,Armas nucleares,China,64.4,191
-1982-1990,Armas nucleares,Reino Unido,17.1,216
-1982-1990,Armas nucleares,Francia,18.8,213
-1982-1990,Armas nucleares,Brasil,84.8,217
-1982-1990,Armas nucleares,Chile,62.0,216
-1982-1990,Armas nucleares,México,75.5,216
-1982-1990,Armas nucleares,Cuba,84.3,217
-1982-1990,Armas nucleares,Uruguay,64.8,216
-1982-1990,Desarme,EE. UU.,10.1,258
-1982-1990,Desarme,URSS/Rusia,79.5,259
-1982-1990,Desarme,China,68.6,223
-1982-1990,Desarme,Reino Unido,22.1,258
-1982-1990,Desarme,Francia,32.4,256
-1982-1990,Desarme,Brasil,84.9,258
-1982-1990,Desarme,Chile,71.4,259
-1982-1990,Desarme,México,83.3,258
-1982-1990,Desarme,Cuba,84.9,259
-1982-1990,Desarme,Uruguay,73.9,257
-1982-1990,Derechos humanos,EE. UU.,7.4,175
-1982-1990,Derechos humanos,URSS/Rusia,93.6,172
-1982-1990,Derechos humanos,China,90.2,173
-1982-1990,Derechos humanos,Reino Unido,22.7,176
-1982-1990,Derechos humanos,Francia,37.5,176
-1982-1990,Derechos humanos,Brasil,94.3,176
-1982-1990,Derechos humanos,Chile,81.8,148
-1982-1990,Derechos humanos,México,96.0,175
-1982-1990,Derechos humanos,Cuba,93.2,176
-1982-1990,Derechos humanos,Uruguay,95.9,172
-1982-1990,Colonialismo,EE. UU.,2.0,150
-1982-1990,Colonialismo,URSS/Rusia,95.3,149
-1982-1990,Colonialismo,China,95.3,149
-1982-1990,Colonialismo,Reino Unido,15.3,150
-1982-1990,Colonialismo,Francia,18.6,145
-1982-1990,Colonialismo,Brasil,98.0,149
-1982-1990,Colonialismo,Chile,92.4,118
-1982-1990,Colonialismo,México,96.0,150
-1982-1990,Colonialismo,Cuba,96.0,150
-1982-1990,Colonialismo,Uruguay,91.2,148
-1982-1990,Desarrollo económico,EE. UU.,3.0,135
-1982-1990,Desarrollo económico,URSS/Rusia,90.4,135
-1982-1990,Desarrollo económico,China,95.5,132
-1982-1990,Desarrollo económico,Reino Unido,23.0,135
-1982-1990,Desarrollo económico,Francia,31.9,135
-1982-1990,Desarrollo económico,Brasil,98.5,132
-1982-1990,Desarrollo económico,Chile,79.7,123
-1982-1990,Desarrollo económico,México,98.5,133
-1982-1990,Desarrollo económico,Cuba,97.0,133
-1982-1990,Desarrollo económico,Uruguay,91.1,135
+1973-1990,Medio Oriente,EE. UU.,14.2,423
+1973-1990,Medio Oriente,URSS/Rusia,88.4,422
+1973-1990,Medio Oriente,China,92.4,406
+1973-1990,Medio Oriente,Reino Unido,47.6,424
+1973-1990,Medio Oriente,Francia,52.1,424
+1973-1990,Medio Oriente,Brasil,94.0,420
+1973-1990,Medio Oriente,Chile,84.3,369
+1973-1990,Medio Oriente,México,94.1,421
+1973-1990,Medio Oriente,Cuba,88.2,417
+1973-1990,Medio Oriente,Uruguay,79.7,408
+1973-1990,Armas nucleares,EE. UU.,14.4,326
+1973-1990,Armas nucleares,URSS/Rusia,70.4,328
+1973-1990,Armas nucleares,China,61.2,263
+1973-1990,Armas nucleares,Reino Unido,21.7,327
+1973-1990,Armas nucleares,Francia,27.2,324
+1973-1990,Armas nucleares,Brasil,82.8,326
+1973-1990,Armas nucleares,Chile,65.0,320
+1973-1990,Armas nucleares,México,74.0,327
+1973-1990,Armas nucleares,Cuba,79.6,324
+1973-1990,Armas nucleares,Uruguay,67.0,321
+1973-1990,Desarme,EE. UU.,17.0,389
+1973-1990,Desarme,URSS/Rusia,69.2,390
+1973-1990,Desarme,China,65.6,299
+1973-1990,Desarme,Reino Unido,26.7,389
+1973-1990,Desarme,Francia,38.1,386
+1973-1990,Desarme,Brasil,85.0,386
+1973-1990,Desarme,Chile,71.9,385
+1973-1990,Desarme,México,78.9,389
+1973-1990,Desarme,Cuba,79.1,387
+1973-1990,Desarme,Uruguay,72.8,383
+1973-1990,Derechos humanos,EE. UU.,12.1,321
+1973-1990,Derechos humanos,URSS/Rusia,85.4,323
+1973-1990,Derechos humanos,China,90.2,295
+1973-1990,Derechos humanos,Reino Unido,22.9,327
+1973-1990,Derechos humanos,Francia,33.6,327
+1973-1990,Derechos humanos,Brasil,92.3,323
+1973-1990,Derechos humanos,Chile,83.6,281
+1973-1990,Derechos humanos,México,88.9,324
+1973-1990,Derechos humanos,Cuba,86.5,326
+1973-1990,Derechos humanos,Uruguay,86.6,305
+1973-1990,Colonialismo,EE. UU.,9.9,322
+1973-1990,Colonialismo,URSS/Rusia,90.7,321
+1973-1990,Colonialismo,China,93.5,310
+1973-1990,Colonialismo,Reino Unido,20.2,317
+1973-1990,Colonialismo,Francia,22.4,313
+1973-1990,Colonialismo,Brasil,90.3,319
+1973-1990,Colonialismo,Chile,86.5,274
+1973-1990,Colonialismo,México,93.7,319
+1973-1990,Colonialismo,Cuba,91.3,321
+1973-1990,Colonialismo,Uruguay,78.9,308
+1973-1990,Desarrollo económico,EE. UU.,7.8,206
+1973-1990,Desarrollo económico,URSS/Rusia,87.0,208
+1973-1990,Desarrollo económico,China,95.0,200
+1973-1990,Desarrollo económico,Reino Unido,19.7,208
+1973-1990,Desarrollo económico,Francia,25.5,208
+1973-1990,Desarrollo económico,Brasil,98.0,204
+1973-1990,Desarrollo económico,Chile,81.3,193
+1973-1990,Desarrollo económico,México,98.1,206
+1973-1990,Desarrollo económico,Cuba,97.0,203
+1973-1990,Desarrollo económico,Uruguay,87.2,203
 1991-1997,Medio Oriente,EE. UU.,10.6,160
 1991-1997,Medio Oriente,URSS/Rusia,68.6,159
 1991-1997,Medio Oriente,China,64.2,159
