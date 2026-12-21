@@ -92,6 +92,7 @@
     <button role="tab" data-tab="mapa">Mapa</button>
     <button role="tab" data-tab="paises">Países</button>
     <button role="tab" data-tab="ip">Línea de tiempo</button>
+    <button role="tab" data-tab="consenso">Consenso</button>
   </div>
   <div class="navgroup" role="tablist" aria-label="Vistas de Argentina">
     <span class="glabel">Argentina</span>
@@ -175,6 +176,25 @@
     </div>
   </section>
 
+  <section id="tab-consenso" hidden>
+    <div class="card">
+      <h2>¿Cuánto se vota y cuánto se aprueba sin votar?</h2>
+      <p class="note" id="cons-lead"></p>
+      <div id="chart-cons-year" class="chart tall"></div>
+      <p class="note">Resoluciones adoptadas por año: con votación registrada y sin votación (por consenso o sin objeciones). La línea es el porcentaje adoptado sin votación. Fuente: registros <em>Voting Data</em> de la Biblioteca Digital de las Naciones Unidas. Antes de 1979 la Biblioteca registra menos resoluciones por año (el salto de 1979 refleja en parte cómo se cargaron los datos), así que la serie es más firme desde entonces. 2026 está incompleto: la sesión 81 sigue en curso.</p>
+    </div>
+    <div class="card">
+      <h2>Por comisión de origen, desde 2013</h2>
+      <div id="chart-cons-com" class="chart"></div>
+      <p class="note">Comisión que propuso cada resolución, según el texto oficial en español (“sobre la base del informe de la Tercera Comisión…”). “Plenario”: sin remisión previa a una comisión principal.</p>
+    </div>
+    <div class="card">
+      <h2>Argentina sobre el total de resoluciones</h2>
+      <div id="chart-cons-arg" class="chart"></div>
+      <p class="note">“Acompañó”: resoluciones adoptadas sin votación más las votadas en que Argentina votó a favor, sobre el total adoptado en el año. “A favor en las votadas”: solo sobre las resoluciones con votación registrada, que es lo que muestran las demás vistas.</p>
+    </div>
+  </section>
+
   <!-- ================= ARGENTINA ================= -->
   <section id="tab-resumen" hidden>
     <div class="card">
@@ -233,12 +253,13 @@
     <div class="card prose">
       <h2>Metodología y fuentes</h2>
       <h3>Qué muestra este sitio</h3>
-      <p>Las votaciones <strong>nominales</strong> (con voto registrado país por país) de la Asamblea General de las Naciones Unidas, de 1946 al 16 de diciembre de 2026. Las resoluciones adoptadas por consenso o sin votación, y las que solo tienen resumen de votación (totales sin el detalle por país), no figuran. Por eso el sitio no representa todas las decisiones de la Asamblea.</p>
+      <p>Las votaciones <strong>nominales</strong> (con voto registrado país por país) de la Asamblea General de las Naciones Unidas, de 1946 al 16 de diciembre de 2026. Las resoluciones adoptadas sin votación (por consenso o sin objeciones) no entran en las vistas de votos y coincidencias, porque no hay voto país por país; la pestaña <em>Consenso</em> las cuenta aparte, año por año, para mostrar qué parte de lo que aprueba la Asamblea se vota. Las que solo tienen resumen de votación (totales sin el detalle por país) no figuran.</p>
       <h3>Cómo se calcula</h3>
       <ul>
         <li><strong>Coincidencia entre dos países:</strong> porcentaje de votaciones en que ambos emitieron voto (a favor, abstención o en contra) y votaron igual. Se calcula solo si tienen al menos 10 votaciones en común. Las ausencias y los países que no votaron no cuentan.</li>
         <li><strong>Ideal points:</strong> estimaciones anuales de Bailey, Strezhnev y Voeten a partir de los votos. Valores altos indican cercanía a Estados Unidos y Occidente; valores bajos, cercanía al consenso de los países en desarrollo. Es una escala relativa, no un juicio político.</li>
-        <li><strong>Temas:</strong> hasta 2012 son los códigos de Voeten (cuestiones nucleares, derechos humanos, Medio Oriente, descolonización, control de armas y economía). Desde 2013 los asigné automáticamente por palabras clave en el título, así que son aproximados.</li>
+        <li><strong>Temas:</strong> hasta 2012 son los códigos de Voeten (cuestiones nucleares, derechos humanos, Medio Oriente, descolonización, control de armas y economía). Desde 2013 los asigné automáticamente por palabras clave en el título, así que son aproximados. Como complemento oficial, desde 2013 se registra la <strong>comisión de origen</strong> de cada resolución (Primera a Sexta Comisión, o Plenario cuando no pasó por una comisión), tomada del texto oficial en español.</li>
+        <li><strong>Consenso:</strong> resoluciones adoptadas con votación registrada y sin votación, según los registros <em>Voting Data</em> de la Biblioteca Digital (un registro por resolución, en toda la serie). Para Argentina, “acompañó” suma las resoluciones adoptadas sin votación y las votadas en que votó a favor. Los registros sin votación de los últimos meses pueden tardar en cargarse en la Biblioteca.</li>
         <li><strong>Gobiernos de Argentina:</strong> 18 gobiernos, incluidos los de facto, tal como figuran en <code>data/governments_argentina.csv</code>. Es un criterio analítico del proyecto, no una periodización oficial.</li>
         <li><strong>Períodos del mundo:</strong> seis cortes históricos generales (1946–62, 1963–79, 1980–91, 1992–2000, 2001–11 y 2012–26), usados solo en las vistas de Mundo.</li>
       </ul>
@@ -246,13 +267,13 @@
       <ul>
         <li>Coincidir en el voto no equivale a coincidir políticamente: hay votaciones casi unánimes, y una abstención puede significar cosas distintas.</li>
         <li>Los Estados desaparecidos figuran con su nombre histórico, y los muy pequeños no se dibujan en el mapa (sí aparecen en las listas y en la pestaña Países). Los límites del mapa son indicativos y no implican reconocimiento alguno.</li>
-        <li>Los títulos de las resoluciones están en español. Unos 192 son los títulos oficiales de la ONU; el resto es una traducción no oficial. El texto oficial está en el enlace de cada resolución.</li>
+        <li>Los títulos de las resoluciones están en español. Desde 2013 son, casi todos, los títulos oficiales de la ONU tomados del texto de cada resolución; antes de 2013, unos 190 son oficiales y el resto es una traducción no oficial. El texto oficial está en el enlace de cada resolución.</li>
         <li>Los datos recientes pueden corregirse cuando se publican los registros oficiales.</li>
       </ul>
       <h3>Fuentes y atribución</h3>
       <ul>
         <li>Voeten, E. (2013). “Data and Analyses of Voting in the UN General Assembly”, en B. Reinalda (ed.), <em>Routledge Handbook of International Organization</em>. Datos en Harvard Dataverse (<a href="https://doi.org/10.7910/DVN/LEJUQZ" target="_blank" rel="noopener">doi:10.7910/DVN/LEJUQZ</a>), licencia CC0 1.0; se pide citar a los autores. Ideal points: Bailey, M. A., Strezhnev, A. y Voeten, E. (2017), “Estimating Dynamic State Preferences from United Nations Voting Data”, <em>Journal of Conflict Resolution</em> 61(2): 430–456, calculados sobre los datos de la base UNGA-DM: Fjelstul, J., Hug, S. y Kilby, C. (2025), “Decision-making in the United Nations General Assembly: A comprehensive database of resolution-related decisions”, <em>The Review of International Organizations</em>.</li>
-        <li>Votos de 2013 en adelante: Biblioteca Dag Hammarskjöld de las Naciones Unidas, <em>United Nations General Assembly Voting Data: resolutions 1 (11 December 1946) to 81/1 (17 September 2026)</em>, United Nations, 2026, descargado de <a href="https://digitallibrary.un.org/record/4060887" target="_blank" rel="noopener">https://digitallibrary.un.org/record/4060887</a> el 20 de noviembre de 2026. Las votaciones de la sesión 81 posteriores a ese dataset (118 votaciones nominales, de la resolución 81/4 del 12 de octubre al 16 de diciembre de 2026; las 26 del 16 de diciembre, del informe A/81/502 de la Tercera Comisión, figuran como «81/s.n.» porque la ONU todavía no les asignó número de resolución) se tomaron de sus registros individuales en la Biblioteca Digital de las Naciones Unidas (colección <em>Voting Data</em>), consultados el 17 de diciembre de 2026. © Naciones Unidas; uso no comercial con atribución. Este sitio es independiente: <strong>no es oficial ni está avalado por las Naciones Unidas</strong>.</li>
+        <li>Votos de 2013 en adelante: Biblioteca Dag Hammarskjöld de las Naciones Unidas, <em>United Nations General Assembly Voting Data: resolutions 1 (11 December 1946) to 81/1 (17 September 2026)</em>, United Nations, 2026, descargado de <a href="https://digitallibrary.un.org/record/4060887" target="_blank" rel="noopener">https://digitallibrary.un.org/record/4060887</a> el 20 de noviembre de 2026. Las votaciones de la sesión 81 posteriores a ese dataset (90 votaciones nominales, de la resolución 81/4 del 12 de octubre a la 81/111 del 8 de diciembre de 2026) se tomaron de sus registros individuales en la Biblioteca Digital de las Naciones Unidas (colección <em>Voting Data</em>), consultados el 10 de diciembre de 2026. Las resoluciones adoptadas sin votación provienen de la misma colección (campo “Adopted without vote”), consultada el 14 de diciembre de 2026; los títulos oficiales en español y la comisión de origen, del texto oficial de cada resolución en el Sistema de Documentos Oficiales (<a href="https://documents.un.org" target="_blank" rel="noopener">documents.un.org</a>). © Naciones Unidas; uso no comercial con atribución. Este sitio es independiente: <strong>no es oficial ni está avalado por las Naciones Unidas</strong>.</li>
         <li>Mapa: geometría de Natural Earth distribuida con Plotly.js (MIT).</li>
       </ul>
       <h3>Actualización y licencias</h3>
@@ -278,15 +299,15 @@ const SHORT = { G01: "Farrell", G02: "Perón", G03: "Rev. Libertadora", G04: "Fr
   G08: "Cámpora–Perón–Isabel", G09: "Proceso", G10: "Alfonsín", G11: "Menem", G12: "De la Rúa", G13: "Transición", G14: "N. Kirchner",
   G15: "CFK", G16: "Macri", G17: "A. Fernández", G18: "Milei" };
 const fmt = (x, d = 0) => x == null ? "s/d" : x.toLocaleString("es-AR", { minimumFractionDigits: d, maximumFractionDigits: d });
-const TABS = ["mapa", "paises", "ip", "resumen", "votes", "agree", "table", "metodologia"];
+const TABS = ["mapa", "paises", "ip", "consenso", "resumen", "votes", "agree", "table", "metodologia"];
 const ARG = 160, ARGS = "160";
 let D = {}, G = {}, W = {}, IDX = {}, NAME = {}, ISO = {};
 let selGov = "G09", countries = ["160", "2", "710", "365", "140"], page = 0;
 let mapRef = ARG, cCountry = ARG;
 
-Promise.all(["ideal_points", "governments", "votes_by_government", "agreement_by_government", "government_ideal_points", "argentina_votes", "world"]
+Promise.all(["ideal_points", "governments", "votes_by_government", "agreement_by_government", "government_ideal_points", "argentina_votes", "world", "consensus"]
   .map(n => fetch("data/" + n + ".json").then(r => { if (!r.ok) throw new Error(n + " " + r.status); return r.json(); })))
-  .then(([ip, gov, votes, agree, gip, av, world]) => { D = { ip, gov, votes, agree, gip, av }; W = world; G = Object.fromEntries(gov.map(g => [g.gov_id, g])); init(); })
+  .then(([ip, gov, votes, agree, gip, av, world, cons]) => { D = { ip, gov, votes, agree, gip, av, cons }; W = world; G = Object.fromEntries(gov.map(g => [g.gov_id, g])); init(); })
   .catch(e => { document.querySelector("main").insertAdjacentHTML("afterbegin", "<p class='note'>No se pudieron cargar los datos: " + e + "</p>"); });
 
 const hasVotes = id => D.votes.some(r => r.gov_id === id && r.topic === "Todos");
@@ -340,7 +361,7 @@ function show(tab, focus, fromHash) {
   if (!fromHash) history.replaceState(null, "", "#" + tab);
   draw();
 }
-function draw() { drawMap(); drawCountry(); drawIP(); drawFicha(); drawVotes(); drawAgree(); drawTable(); }
+function draw() { drawMap(); drawCountry(); drawIP(); drawCons(); drawFicha(); drawVotes(); drawAgree(); drawTable(); }
 const visible = id => !$(id).hidden;
 
 // ---------- utilidades de coincidencias ----------
@@ -453,6 +474,30 @@ function drawIP() {
   });
   Plotly.react($("chart-ip"), traces, { ...base(), shapes, annotations: ann, margin: { l: 55, r: 15, t: show && !narrow ? 90 : 20, b: 45 },
     xaxis: { ...grid(), range: [1946, 2026] }, yaxis: { ...grid(), title: "Ideal point" }, legend: { orientation: "h", y: -0.15 }, hovermode: "x unified" }, cfg);
+}
+
+// ---------- MUNDO: consenso ----------
+function drawCons() {
+  if (!visible("tab-consenso")) return;
+  const Y = D.cons.year, A = D.cons.arg, C = D.cons.committee;
+  const last = Y[Y.length - 1], tot = k => Y.filter(r => r.year >= 2013).reduce((s, r) => s + r[k], 0);
+  $("cons-lead").textContent = `Desde 2013 la Asamblea adoptó ${fmt(tot("total"))} resoluciones: ${fmt(tot("without_vote"))} sin votación (${fmt(100 * tot("without_vote") / tot("total"), 0)}%) y ${fmt(tot("recorded"))} con votación registrada. Datos hasta ${D.cons.updated}.`;
+  const yrs = Y.map(r => r.year);
+  Plotly.react($("chart-cons-year"), [
+    { type: "bar", name: "Con votación", x: yrs, y: Y.map(r => r.recorded), marker: { color: "#e0573a" }, hovertemplate: "%{x}: %{y}<extra>Con votación</extra>" },
+    { type: "bar", name: "Sin votación", x: yrs, y: Y.map(r => r.without_vote), marker: { color: "#2a9d8f" }, hovertemplate: "%{x}: %{y}<extra>Sin votación</extra>" },
+    { type: "scatter", mode: "lines", name: "% sin votación", x: yrs, y: Y.map(r => r.pct_without_vote), yaxis: "y2", line: { color: css("--fg"), width: 2 }, hovertemplate: "%{x}: %{y:.0f}%<extra>Sin votación</extra>" }],
+    { ...base(), barmode: "stack", margin: { l: 55, r: 55, t: 10, b: 45 }, xaxis: { ...grid() }, yaxis: { ...grid(), title: "Resoluciones" },
+      yaxis2: { overlaying: "y", side: "right", range: [0, 100], ticksuffix: "%", showgrid: false }, legend: { orientation: "h", y: -0.15 }, hovermode: "x unified" }, cfg);
+  const cs = C.filter(r => r.committee !== "Sin dato").sort((a, b) => a.pct_without_vote - b.pct_without_vote);
+  Plotly.react($("chart-cons-com"), [
+    { type: "bar", orientation: "h", y: cs.map(r => r.committee + " (n=" + fmt(r.total) + ")"), x: cs.map(r => r.pct_without_vote), marker: { color: "#2a9d8f" }, hovertemplate: "%{x:.0f}% sin votación<extra></extra>" }],
+    { ...base(), margin: { l: 190, r: 20, t: 10, b: 45 }, xaxis: { ...grid(), range: [0, 100], ticksuffix: "%", title: "Adoptadas sin votación" }, yaxis: { automargin: true } }, cfg);
+  const ay = A.map(r => r.year);
+  Plotly.react($("chart-cons-arg"), [
+    { type: "scatter", mode: "lines", name: "Acompañó (a favor o sin votación)", x: ay, y: A.map(r => r.pct_supports), line: { color: "#2a9d8f", width: 3 }, hovertemplate: "%{x}: %{y:.0f}%<extra>Acompañó</extra>" },
+    { type: "scatter", mode: "lines", name: "A favor en las votadas", x: ay, y: A.map(r => r.pct_yes_recorded), line: { color: "#e0573a", width: 2 }, hovertemplate: "%{x}: %{y:.0f}%<extra>A favor en las votadas</extra>" }],
+    { ...base(), margin: { l: 55, r: 20, t: 10, b: 45 }, xaxis: { ...grid() }, yaxis: { ...grid(), range: [0, 100], ticksuffix: "%" }, legend: { orientation: "h", y: -0.18 }, hovermode: "x unified" }, cfg);
 }
 
 // ---------- ARGENTINA: ficha ----------

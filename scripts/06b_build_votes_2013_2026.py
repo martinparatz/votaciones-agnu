@@ -17,14 +17,9 @@ ROOT = Path(__file__).resolve().parents[1]
 P = ROOT / "data/processed"
 VOTE = {"Y": "yes", "N": "no", "A": "abstain", "X": "absent"}
 
-TOPIC_RULES = {
-    "Medio Oriente": r"palestin|israel|middle east|jerusalem|golan|unrwa|occupied (arab|syrian)|arab-israeli",
-    "Armas nucleares": r"nuclear|atomic|non-proliferation|test-ban|radiolog",
-    "Desarme": r"disarm|arms\b|weapon|missile|landmine|anti-personnel|cluster munition|small arms|conventional arms",
-    "Derechos humanos": r"human rights|racism|racial|torture|death penalty|rights of (the child|indigenous|persons|women)|discriminat|enforced disappearance|freedom of (religion|expression)",
-    "Colonialismo": r"self-determination|colonial|non-self-governing|decoloni|western sahara|apartheid|falkland|malvinas|mayotte",
-    "Desarrollo económico": r"economic|development|trade\b|financing for development|financial (system|crisis|institutions)|debt|poverty|sustainable|globali[sz]ation|commodit|food|energy|industrial",
-}
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from temas import TOPIC_RULES  # noqa: E402
 
 ip = pd.read_csv(P / "ideal_points_1946_2025.csv")
 iso2cow = ip.dropna(subset=["iso3c"]).drop_duplicates("iso3c").set_index("iso3c")["ccode"].to_dict()
@@ -66,6 +61,14 @@ res = pd.DataFrame({"undl_record": r["undl_record"], "session": r["session"], "d
                     "meeting": r["meeting"], "title_short": r["title_short"], "description": r["agenda_title"].fillna(""),
                     "topics": r["topics"], "topic_source": "keywords", "n_yes": r["total_yes"], "n_no": r["total_no"],
                     "n_abstain": r["total_abstentions"], "n_nonvoting": r["total_non_voting"], "n_total": r["total_ms"]})
+# comisión de origen y título oficial en español, tomados del PDF oficial (scripts/06d), si ya se extrajeron
+ES = ROOT / "data/undl_registros/resolutions_es.csv"
+if ES.exists():
+    es = pd.read_csv(ES, dtype=str).fillna("").drop_duplicates("symbol").set_index("symbol")
+    key = res["unres"].astype(str).str.replace(r"\s+", " ", regex=True).str.strip()
+    res["committee"] = key.map(es["committee"]).fillna("")
+    res["title_es"] = key.map(es["title_es"]).fillna("")
+    print("con comisión de origen:", int((res["committee"] != "").sum()), "de", len(res))
 res = res.sort_values(["date", "undl_record"]).reset_index(drop=True)
 res["rcid"] = 100001 + res.index
 res["year"] = pd.to_datetime(res["date"], errors="coerce").dt.year
