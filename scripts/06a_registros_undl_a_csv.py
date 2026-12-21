@@ -15,7 +15,8 @@ sin d = no votó = X).
 Registros provisionales: la Biblioteca Digital carga a veces el voto por país antes de que la resolución tenga número
 (símbolo `A/RES/81/xxx`, título con el prefijo "Item 70 (b) - A/81/502 DR 26", acta `A/xx/PV`, título en español "x").
 Esas votaciones se identifican por fecha y registro: el símbolo pasa a `A/RES/81/s.n. (A/81/502 DR 26)` (informe y
-número de proyecto de la comisión) o `A/RES/81/s.n. (registro 4136231)` si el título no los trae, y se quita el prefijo
+número de proyecto de la comisión), `A/RES/81/s.n. (A/C.2/81/L.20/Rev.1)` (proyecto de resolución, campo 993) si el
+título no los trae, o `A/RES/81/s.n. (registro 4136231)` si tampoco hay proyecto, y se quita el prefijo
 del título.  Al volver a exportar los MARCXML cuando la ONU asigne los números, este script toma el símbolo definitivo
 sin tocar nada más (el undl_id es el mismo).
 """
@@ -72,7 +73,8 @@ for f in sorted(SRC.glob("*.xml")):
                 "total_abstentions": first(rec, "996", "d"), "total_non_voting": first(rec, "996", "e"),
                 "total_ms": first(rec, "996", "f"), "undl_link": f"https://digitallibrary.un.org/record/{rid}"}
         if not re.fullmatch(r"A/RES/\d+/\d+.*", base["resolution"]):   # resolución aún sin número
-            base["resolution"] = f"A/RES/{base['session']}/s.n. " + (f"({m.group(1)} DR {m.group(2)})" if m else f"(registro {rid})")
+            ref = f"{m.group(1)} DR {m.group(2)}" if m else (drafts[0] if drafts else f"registro {rid}")
+            base["resolution"] = f"A/RES/{base['session']}/s.n. ({ref})"
         for df in votes:
             rows.append({**base, "ms_code": (sub(df, "c") or [""])[0],
                          "ms_name": (sub(df, "e") or [""])[0], "ms_vote": (sub(df, "d") or ["X"])[0] or "X"})
